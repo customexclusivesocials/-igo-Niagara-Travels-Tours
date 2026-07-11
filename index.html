@@ -1,1 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal: igo Niagara Travels & Tours Digital Strategy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #0ea5e9;
+            --primary-blue-hover: #0284c7;
+            --dark-navy: #0f172a;
+            --card-bg: #1e293b;
+            --light-bg: #f8fafc;
+            --white: #ffffff;
+            --border-color: #cbd5e1;
+            --text-dark: #334155;
+            --text-muted: #64748b;
+            --text-light: #94a3b8;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+            --font-serif: 'Playfair Display', Georgia, serif;
+        }
 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--text-dark);
+            background-color: var(--light-bg);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--dark-navy);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e293b;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { font-family: var(--font-sans); color: var(--white); font-size: 1.1rem; font-weight: 700; letter-spacing: 1px; }
+        .logo span { color: var(--primary-blue); }
+        .meta-badge { background: rgba(14, 165, 233, 0.15); color: var(--primary-blue); padding: 6px 14px; border-radius: 50px; font-size: 0.8rem; font-weight: 700; border: 1px solid rgba(14, 165, 233, 0.3); }
+
+        .section-padding { padding: 80px 5%; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .text-center { text-align: center; }
+        
+        .pitch-badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .heading-serif {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 2.5rem;
+            color: var(--dark-navy);
+            margin-bottom: 20px;
+        }
+
+        .subheading-sans {
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 50px auto;
+            font-size: 1.1rem;
+        }
+
+        /* Hero Frame */
+        .hero-banner {
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('https://images.unsplash.com/photo-1461237439866-5a557710c921?q=80&w=2070') center center/cover;
+            padding: 120px 20px;
+            color: var(--white);
+            text-align: center;
+        }
+        .hero-content h1 { font-size: 3.2rem; font-weight: 700; margin-bottom: 20px; line-height: 1.2; }
+        .hero-content p { font-size: 1.25rem; max-width: 750px; margin: 0 auto 35px auto; color: var(--text-light); font-weight: 300; }
+        .agency-tag { font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--primary-blue); margin-bottom: 15px; font-size: 0.9rem; }
+
+        /* Mockup Layout */
+        .phone-mockup-wrapper {
+            background: #f1f5f9;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            padding: 40px 20px;
+            max-width: 420px;
+            margin: 0 auto;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .phone-frame {
+            background: var(--white);
+            border-radius: 12px;
+            border: 4px solid #334155;
+            overflow: hidden;
+            text-align: left;
+        }
+        .phone-header { background: #f8fafc; padding: 15px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-weight: 700; }
+        .phone-bio { padding: 15px; border-bottom: 1px solid #e2e8f0; font-size: 0.85rem; }
+        .phone-stats { display: flex; gap: 20px; margin-top: 10px; font-size: 0.8rem; color: var(--text-muted); }
+        .phone-stats span { font-weight: 700; color: var(--dark-navy); }
+        .phone-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: #e2e8f0; padding: 2px; }
+        .grid-box { background: #f1f5f9; aspect-ratio: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-size: 0.65rem; font-weight: 700; padding: 4px; color: var(--dark-navy); position: relative; overflow: hidden; }
+        .grid-box span { color: var(--primary-blue); font-size: 0.6rem; margin-top: 4px; }
+
+        /* Roadmap Progress Funnel */
+        .roadmap-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-top: 20px; }
+        @media (max-width: 768px) { .roadmap-container { grid-template-columns: 1fr; } }
+        .roadmap-card { background: var(--white); padding: 30px; border-radius: 8px; border: 1px solid var(--border-color); position: relative; }
+        .roadmap-card h3 { font-size: 1.25rem; margin-bottom: 15px; color: var(--dark-navy); display: flex; align-items: center; gap: 10px; }
+        .roadmap-card .phase-num { background: var(--primary-blue); color: var(--white); width: 24px; height: 24px; display: inline-flex; justify-content: center; align-items: center; border-radius: 50%; font-size: 0.75rem; font-weight: 700; }
+        .roadmap-card ul { list-style: none; }
+        .roadmap-card li { padding: 6px 0 6px 20px; position: relative; font-size: 0.9rem; color: var(--text-dark); }
+        .roadmap-card li::before { content: "→"; position: absolute; left: 0; color: var(--primary-blue); font-weight: bold; }
+
+        /* Matrix Table Display */
+        .table-responsive { overflow-x: auto; background: var(--white); border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        table { width: 100%; border-collapse: collapse; text-align: left; min-width: 700px; }
+        th { background: var(--dark-navy); color: var(--white); padding: 18px 20px; font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        td { padding: 16px 20px; border-bottom: 1px solid #e2e8f0; font-size: 0.95rem; }
+        tr:last-child td { border-bottom: none; }
+        .highlight-row { font-weight: 700; color: var(--dark-navy); background: #f0f9ff; }
+        .recommended-badge { background: var(--primary-blue); color: var(--white); padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; text-transform: uppercase; margin-left: 5px; vertical-align: middle; }
+
+        footer { background: var(--dark-navy); color: var(--text-light); padding: 40px 5%; text-align: center; font-size: 0.9rem; border-top: 1px solid #1e293b; }
+        footer a { color: var(--primary-blue); text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">IGO NIAGARA <span>PROPOSAL</span></div>
+        <div class="meta-badge">LAUNCH RETOURS FRAMEWORK</div>
+    </header>
+
+    <section class="hero-banner">
+        <div class="hero-content">
+            <p class="agency-tag">Custom Exclusive Socials</p>
+            <h1>Digital Launch & Scale Strategy</h1>
+            <p>Establishing automated social pipelines and high-intent local ad funnels to lock in peak-season tourist bookings across the Niagara Footprint.</p>
+        </div>
+    </section>
+
+    <!-- Section 1: Mobile Blueprint -->
+    <section class="section-padding container">
+        <div class="text-center">
+            <span class="pitch-badge">Profile Architecture</span>
+            <h2 class="heading-serif">Optimized Social Footprint</h2>
+            <p class="subheading-sans">A mobile interface concept mapping real visual conversion parameters before traffic acquisition starts.</p>
+        </div>
+
+        <div class="phone-mockup-wrapper">
+            <div class="phone-frame">
+                <div class="phone-header">
+                    <span>igoniagarafalls</span>
+                    <span style="color: var(--primary-blue);">✓ Verified Plan</span>
+                </div>
+                <div class="phone-bio">
+                    <div style="font-weight: 700; color: var(--dark-navy); margin-bottom: 4px;">igo Niagara Tours & Travels</div>
+                    <p>🚐 Door-to-door Niagara Falls tours made effortless.</p>
+                    <p>📍 Hotel pickup & return transportation included.</p>
+                    <p>🎟️ 5 premium attractions | 2-hour guided experiences.</p>
+                    <a href="#" onclick="event.preventDefault();" style="color: var(--primary-blue); text-decoration: none; font-weight: 600;">igo-niagara.vercel.app</a>
+                    
+                    <div class="phone-stats">
+                        <span>12 📑 posts</span>
+                        <span>4,800+ 👥 guests</span>
+                        <span>24/7 ⚡ support</span>
+                    </div>
+                </div>
+                <div class="phone-grid">
+                    <div class="grid-box">🚐 We Drive,<br>You Explore<span>Post 01</span></div>
+                    <div class="grid-box">👥 Couples<br>Offer: $99<span>Post 02</span></div>
+                    <div class="grid-box">🌊 12+ Yrs<br>Guiding<span>Post 03</span></div>
+                    <div class="grid-box">🎟️ Aerocar<br>Views<span>Post 04</span></div>
+                    <div class="grid-box">🗺️ Top 5<br>Stops<span>Post 05</span></div>
+                    <div class="grid-box">🗣️ Happy<br>Travelers<span>Post 06</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Implementation Track -->
+    <section class="section-padding" style="background-color: var(--white);">
+        <div class="container">
+            <div class="text-center">
+                <span class="pitch-badge">Paid Acquisition</span>
+                <h2 class="heading-serif">90-Day Meta Ads Optimization Funnel</h2>
+                <p class="subheading-sans">Hyper-targeted geographic parameters running exclusively inside a 15km radius of Niagara hotel corridors, filtered to exclude permanent residents.</p>
+            </div>
+
+            <div class="roadmap-container">
+                <div class="roadmap-card">
+                    <h3><span class="phase-num">1</span> Days 01 - 15</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;">Ignition & Creative Testing</p>
+                    <ul>
+                        <li>Deploy 3 localized ad vectors (POV Reel, Price Tier Carousel, Value-Add Graphic)</li>
+                        <li>Run side-by-side splits testing Meta In-App Forms against direct WhatsApp routes</li>
+                    </ul>
+                </div>
+                <div class="roadmap-card">
+                    <h3><span class="phase-num">2</span> Days 16 - 60</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;">Active Scaling Blocks</p>
+                    <ul>
+                        <li>Funnel 80% of running capital into verified top-tier visual performers</li>
+                        <li>Apply ad dayparting weights targeting high-intent morning/evening planning hours</li>
+                    </ul>
+                </div>
+                <div class="roadmap-card">
+                    <h3><span class="phase-num">3</span> Days 61 - 90</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;">Retargeting Optimization</p>
+                    <ul>
+                        <li>Deploy custom tracking rules isolating active users who dropped mid-funnel</li>
+                        <li>Compile a 1% localized Lookalike framework based on your first 60 days of buyers</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Commercial Options Matrix -->
+    <section class="section-padding container">
+        <div class="text-center">
+            <span class="pitch-badge">Investment Management</span>
+            <h2 class="heading-serif">Strategic Management Options</h2>
+            <p class="subheading-sans">Comprehensive service programs built explicitly to secure recurring bookings relative to logistical capacities.</p>
+        </div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Deliverables & Metrics</th>
+                        <th>🌱 Basic Tier</th>
+                        <th>🚀 Growth Tier <span class="recommended-badge">Best Choice</span></th>
+                        <th>🏆 Elite Tier</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="highlight-row">
+                        <td>Monthly Management Fee</td>
+                        <td>$800 / mo</td>
+                        <td>$999 / mo</td>
+                        <td>$1,800 / mo</td>
+                    </tr>
+                    <tr>
+                        <td>Grid Feed Posts</td>
+                        <td>3 per week (12/mo)</td>
+                        <td>4 per week (16/mo)</td>
+                        <td>6 per week (24/mo)</td>
+                    </tr>
+                    <tr>
+                        <td>Instagram/FB Stories</td>
+                        <td>2 per week (8/mo)</td>
+                        <td>4 per week (16/mo)</td>
+                        <td>Daily Stories (30/mo)</td>
+                    </tr>
+                    <tr>
+                        <td>On-Site Content Capture Days</td>
+                        <td>1 Day every 2 months</td>
+                        <td>1 Day every month</td>
+                        <td>2 Days every month</td>
+                    </tr>
+                    <tr>
+                        <td>Content Formats Covered</td>
+                        <td>Static Graphics + Carousels</td>
+                        <td>Carousels + Short POV Reels</td>
+                        <td>High-End Reels + Video Reviews</td>
+                    </tr>
+                    <tr>
+                        <td>Meta Ad Optimization</td>
+                        <td>Basic Performance Monitoring</td>
+                        <td>Active Multi-Set Scaling</td>
+                        <td>Full Funnel + Advanced Retargeting</td>
+                    </tr>
+                    <tr>
+                        <td>Performance Insights</td>
+                        <td>Monthly Summary Sheet</td>
+                        <td>Bi-Weekly Metric Dashboards</td>
+                        <td>Weekly ROI Sync Sessions</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <p style="text-align: center; margin-top: 30px; font-size: 0.85rem; color: var(--text-muted);">
+            *Note: Direct Meta advertising budget is paid directly to Meta Platforms inside Ads Manager. Asset days are executed locally within the Niagara Region.
+        </p>
+    </section>
+
+    <footer>
+        <p>Operational Proposal Concept Drafted for igo Niagara Travels & Tours.</p>
+        <p style="margin-top: 10px; font-weight: 700; letter-spacing: 1.5px; color: var(--primary-blue);">CUSTOM EXCLUSIVE SOCIALS</p>
+    </footer>
+
+</body>
+</html>
